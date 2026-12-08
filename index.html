@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>An Namiroh Travelindo - Cabang Pandaan Taman Dayu</title>
+  <style>
+    :root {
+      --hijau-gelap: #062c18;
+      --hijau-utama: #0f6b3e;
+      --hijau-cerah: #1ea866;
+      --emas-gelap: #b08214;
+      --emas-cerah: #f3c64f;
+      --putih: #ffffff;
+      --abu-teks: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 45%, #fef9c3 100%);
+      color: var(--abu-teks);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Hero Section dengan Gradasi Mewah */
+    header {
+      background: linear-gradient(135deg, var(--hijau-gelap) 0%, var(--hijau-utama) 60%, #166534 100%);
+      color: var(--putih);
+      padding: 4rem 1.5rem 5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+      box-shadow: 0 15px 30px rgba(6, 44, 24, 0.25);
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(243, 198, 79, 0.25) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .badge-cabang {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--emas-gelap), var(--emas-cerah));
+      color: var(--hijau-gelap);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 12px rgba(243, 198, 79, 0.3);
+    }
+
+    header h1 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(to right, #ffffff, #fef08a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    header p {
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin: 0 auto 1.8rem;
+      color: #e2e8f0;
+    }
+
+    .btn-utama {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--emas-gelap), var(--emas-cerah));
+      color: var(--hijau-gelap);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 8px 20px rgba(243, 198, 79, 0.35);
+    }
+
+    .btn-utama:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(243, 198, 79, 0.5);
+    }
+
+    /* Container Utama */
+    .container {
+      max-width: 1080px;
+      margin: -2.5rem auto 3rem;
+      padding: 0 1.2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Kartu Info & Keunggulan */
+    .grid-card {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 10px 25px rgba(15, 107, 62, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(15, 107, 62, 0.15);
+    }
+
+    .card-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--hijau-utama), var(--hijau-cerah));
+      color: var(--putih);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .card h3 {
+      color: var(--hijau-gelap);
+      font-size: 1.25rem;
+      margin-bottom: 0.6rem;
+    }
+
+    /* Section Paket Unggulan */
+    .section-title {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .section-title h2 {
+      font-size: 1.8rem;
+      color: var(--hijau-gelap);
+      margin-bottom: 0.3rem;
+    }
+
+    .paket-card {
+      background: linear-gradient(145deg, #ffffff 0%, #f0fdf4 100%);
+      border-radius: 24px;
+      padding: 2rem;
+      border-top: 6px solid var(--emas-cerah);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .harga {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--hijau-utama);
+      margin: 0.8rem 0;
+    }
+
+    .list-fasilitas {
+      list-style: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .list-fasilitas li {
+      padding: 0.4rem 0;
+      border-bottom: 1px dashed #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    .list-fasilitas li::before {
+      content: "✦ ";
+      color: var(--emas-gelap);
+      font-weight: bold;
+    }
+
+    /* Kotak Lokasi & Kontak */
+    .kontak-box {
+      background: linear-gradient(135deg, var(--hijau-gelap) 0%, var(--hijau-utama) 100%);
+      color: var(--putih);
+      border-radius: 28px;
+      padding: 2.5rem;
+      text-align: center;
+      margin-top: 2rem;
+      box-shadow: 0 15px 35px rgba(6, 44, 24, 0.2);
+    }
+
+    .kontak-box h2 {
+      color: var(--emas-cerah);
+      margin-bottom: 0.8rem;
+    }
+
+    .info-alamat {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 1rem;
+      border-radius: 16px;
+      margin: 1.2rem auto;
+      max-width: 600px;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #475569;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.8rem;
+      }
+      .container {
+        margin-top: -1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge-cabang">Cabang Resmi Pandaan - Taman Dayu</div>
+    <h1>An Namiroh Travelindo</h1>
+    <p>Melayani Perjalanan Ibadah Umroh & Haji Khusus dengan Nyaman, Amanah, dan Sesuai Sunnah untuk Keluarga Anda di Pandaan & Sekitarnya.</p>
+    <a href="https://wa.me/6283141999883?text=Assalamualaikum%20Mbak%20Berlina%20(An%20Namiroh%20Taman%20Dayu),%20saya%20ingin%20konsultasi%20paket%20Umroh" class="btn-utama" target="_blank">
+      Konsultasi Gratis via WhatsApp
+    </a>
+  </header>
+
+  <div class="container">
+    <!-- Keunggulan -->
+    <div class="grid-card">
+      <div class="card">
+        <div class="card-icon">🕌</div>
+        <h3>Izin Resmi Kemenag</h3>
+        <p>Berangkat tenang dengan legalitas resmi PPIU & PIHK yang terjamin keamanannya sejak keberangkatan hingga kepulangan.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">✈️</div>
+        <h3>Penerbangan Langsung</h3>
+        <p>Fasilitas maskapai terbaik langsung menuju Tanah Suci tanpa transit melelahkan, cocok untuk jamaah lansia maupun keluarga.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤝</div>
+        <h3>Pendampingan Penuh</h3>
+        <p>Dibimbing langsung oleh Muthowif berpengalaman serta layanan pengurusan paspor & vaksin dari kantor cabang Taman Dayu.</p>
+      </div>
+    </div>
+
+    <!-- Paket Pilihan -->
+    <div class="section-title">
+      <h2>Pilihan Paket Unggulan</h2>
+      <p>Sesuaikan rencana ibadah Anda bersama An Namiroh Taman Dayu</p>
+    </div>
+
+    <div class="grid-card">
+      <div class="paket-card">
+        <div>
+          <span class="badge-cabang" style="font-size: 0.75rem;">Paling Diminati</span>
+          <h3>Umroh Reguler 12 Hari</h3>
+          <div class="harga">Mulai Rp 28,9 Juta</div>
+          <ul class="list-fasilitas">
+            <li>Hotel Makkah & Madinah dekat pelataran</li>
+            <li>Tiket pesawat PP & Visa Umroh</li>
+            <li>Makan 3x sehari menu Nusantara</li>
+            <li>Perlengkapan eksklusif & Air Zamzam 5L</li>
+          </ul>
+        </div>
+        <a href="https://wa.me/6283141999883?text=Assalamualaikum%20Mbak%20Berlina,%20saya%20tertarik%20info%20detail%20Umroh%20Reguler%2012%20Hari%20cabang%20Taman%20Dayu" class="btn-utama" style="text-align: center;" target="_blank">Pesan Seat Sekarang</a>
+      </div>
+
+      <div class="paket-card">
+        <div>
+          <span class="badge-cabang" style="font-size: 0.75rem;">Plus Wisata Islami</span>
+          <h3>Umroh Plus Thaif / Turki</h3>
+          <div class="harga">Mulai Rp 33,5 Juta</div>
+          <ul class="list-fasilitas">
+            <li>City tour kota bersejarah Thaif / Istanbul</li>
+            <li>Akomodasi hotel bintang 4 & 5</li>
+            <li>Kereta Cepat Haramain (Makkah - Madinah)</li>
+            <li>Bimbingan manasik intensif di Pandaan</li>
+          </ul>
+        </div>
+        <a href="https://wa.me/6283141999883?text=Assalamualaikum%20Mbak%20Berlina,%20saya%20ingin%20tanya%20jadwal%20Umroh%20Plus%20cabang%20Taman%20Dayu" class="btn-utama" style="text-align: center;" target="_blank">Tanya Jadwal</a>
+      </div>
+    </div>
+
+    <!-- Lokasi Kantor Cabang -->
+    <div class="kontak-box">
+      <h2>Kunjungi Kantor Cabang Kami</h2>
+      <p>Silakan datang langsung untuk konsultasi tatap muka dan pendaftaran jamaah.</p>
+      <div class="info-alamat">
+        <strong>📍 Alamat Kantor Cabang Pandaan:</strong><br>
+        Kawasan Taman Dayu, Pandaan, Kabupaten Pasuruan, Jawa Timur<br>
+        <em>Buka Setiap Hari: 08.00 – 17.00 WIB</em><br>
+        <strong>📱 WhatsApp:</strong> 0831-4199-9883 (Berlina)
+      </div>
+      <a href="https://wa.me/6283141999883?text=Assalamualaikum%20Mbak%20Berlina,%20saya%20ingin%20janji%20temu%20di%20kantor%20An%20Namiroh%20Taman%20Dayu" class="btn-utama" target="_blank">Hubungi Berlina (0831-4199-9883)</a>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 An Namiroh Travelindo - Cabang Pandaan Taman Dayu. Hak Cipta Dilindungi.
+  </footer>
+
+</body>
+</html>
